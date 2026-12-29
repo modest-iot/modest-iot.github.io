@@ -107,7 +107,7 @@ export default function Home() {
             <div className={styles.heroCopy}>
               <div className={styles.eyebrow}>
                 <span className={styles.eyebrowDot} />
-                THE MODEST IoT ECOSYSTEM
+                THE Modest IoT ECOSYSTEM
               </div>
               <h1>
                 Make room for

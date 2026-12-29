@@ -2,7 +2,7 @@ const config = {
   title: 'Modest IoT',
   tagline: 'Local-first building blocks for devices that stay yours.',
   favicon: 'assets/images/modest-iot-umbrella-brand-mark.png',
-  url: 'https://modest-iot.github.io',
+  url: 'https://modest-iot.com',
   baseUrl: '/',
   organizationName: 'modest-iot',
   projectName: 'modest-iot.github.io',
@@ -69,7 +69,7 @@ const config = {
       respectPrefersColorScheme: true,
     },
     navbar: {
-      title: 'MODEST IOT',
+      title: 'Modest IoT',
       logo: {
         alt: 'Modest IoT umbrella brand mark',
         src: 'assets/images/modest-iot-umbrella-brand-mark.png',
