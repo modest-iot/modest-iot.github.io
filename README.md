@@ -49,3 +49,7 @@ The workflow in `.github/workflows/deploy.yml` builds the site on pushes to `mai
 - `src/css/` — build-managed site styles
 - `static/assets/images/` — images served as-is
 - `static/compatibility.json` — machine-readable release and roadmap snapshot
+
+## License
+
+Unless otherwise noted, original source code and documentation in this repository are licensed under the Apache License 2.0; see [LICENSE.md](LICENSE.md). Modest IoT names, logos, product marks, and other brand assets are not covered by this license. Third-party materials remain subject to their own license terms.
