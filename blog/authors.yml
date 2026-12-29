@@ -1,0 +1,13 @@
+modest-iot:
+  name: Modest IoT
+  title: The Modest IoT team
+  url: https://modest-iot.com/
+  image_url: /assets/images/modest-iot-umbrella-brand-mark.png
+  socials:
+    github: modest-iot
+
+avelasquezn:
+  name: Ángel Velásquez
+  url: https://github.com/avelasquezn
+  socials:
+    github: avelasquezn
