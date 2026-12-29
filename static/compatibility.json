@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "ecosystemTrain": "2027.1",
+  "updated": "2026-12-29",
+  "note": "Release and roadmap status only; this is not an interoperability or certification matrix.",
+  "components": [
+    {
+      "id": "nano-framework",
+      "name": "Nano Framework",
+      "status": "released",
+      "release": "2.1.0",
+      "phase": 1,
+      "distribution": ["Arduino Library Manager", "PlatformIO Registry"]
+    },
+    {
+      "id": "miot-cli",
+      "name": "miot CLI",
+      "status": "roadmap",
+      "phase": 1
+    },
+    {
+      "id": "ai-agent-skills",
+      "name": "AI Agent Skills",
+      "status": "roadmap",
+      "phase": 1
+    },
+    {
+      "id": "edge-framework",
+      "name": "Edge Framework",
+      "status": "roadmap",
+      "phase": 2
+    },
+    {
+      "id": "mobile-companion",
+      "name": "Mobile Companion",
+      "status": "roadmap",
+      "phase": 2
+    },
+    {
+      "id": "robot-framework",
+      "name": "Robot Framework",
+      "status": "roadmap",
+      "phase": 3
+    }
+  ]
+}

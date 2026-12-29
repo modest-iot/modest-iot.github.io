@@ -1,0 +1,228 @@
+# Architecture Decision Records
+
+This file records significant decisions about the website project, including their context, alternatives, consequences, and references. Add new records below using the template; keep accepted decisions immutable and add a new record when a decision changes.
+
+The initial accepted records document decisions already reflected in the project. Their dates indicate when the decisions were recorded here, not necessarily when implementation began.
+
+## Overview
+
+The decisions below describe the website's platform, content boundaries, static assets, publishing, and public ecosystem information.
+
+| ADR | Decision | Status | Category |
+| --- | --- | --- | --- |
+| [ADR-001](#adr-001-use-docusaurus-for-the-documentation-website) | Use Docusaurus for the documentation website | Accepted | Platform |
+| [ADR-002](#adr-002-separate-published-documentation-from-repository-project-notes) | Separate published documentation from repository project notes | Accepted | Content |
+| [ADR-003](#adr-003-use-docusaurus-static-files-for-unchanged-assets) | Use Docusaurus static files for unchanged assets | Accepted | Assets |
+| [ADR-004](#adr-004-publish-the-organization-website-through-github-actions) | Publish the organization website through GitHub Actions | Accepted | Publishing |
+| [ADR-005](#adr-005-keep-upstream-nano-framework-materials-authoritative) | Keep upstream Nano Framework materials authoritative | Accepted | Documentation |
+| [ADR-006](#adr-006-publish-directional-ecosystem-status-with-explicit-maturity-labels) | Publish directional ecosystem status with explicit maturity labels | Accepted | Ecosystem |
+
+## Statuses
+
+- **Proposed** — under discussion
+- **Accepted** — approved and current
+- **Superseded** — replaced by a later decision (link to its record)
+- **Deprecated** — no longer recommended, with no replacement
+
+## ADR template
+
+Copy this section for each decision and assign the next sequential number.
+
+### ADR-XXX: Short decision title
+
+- **Date:** YYYY-MM-DD
+- **Status:** Proposed
+- **Category:** Platform, Content, Assets, Publishing, Documentation, or Ecosystem
+
+#### Context
+
+What situation or problem requires a decision?
+
+#### Decision
+
+What are we choosing?
+
+#### Alternatives considered
+
+What other options were evaluated, and why were they not chosen?
+
+#### Consequences
+
+What are the benefits, trade-offs, and follow-up implications?
+
+#### References
+
+Which project files, external sources, or related decisions provide useful context?
+
+## Accepted decisions
+
+### ADR-001: Use Docusaurus for the documentation website
+
+- **Date:** 2026-12-29
+- **Status:** Accepted
+- **Category:** Platform
+
+#### Context
+
+The Modest IoT website needs a maintainable way to publish Markdown-based documentation, journal posts, and custom landing pages as a static site.
+
+#### Decision
+
+Use Docusaurus 3 with its classic preset as the site generator and documentation platform. Manage guide content as Markdown/MDX, use its docs and blog features, and keep bespoke React pages in `src/`.
+
+#### Alternatives considered
+
+- A hand-built site would require maintaining documentation navigation, page generation, and publishing infrastructure ourselves.
+- A hosted content-management system would add a service dependency where a version-controlled, static publication workflow is sufficient.
+
+#### Consequences
+
+Content and site configuration remain version-controlled and the generated site can be hosted as static files. Contributors use Node.js and npm for local development and builds, and should follow Docusaurus conventions for docs, navigation, and React customizations.
+
+#### References
+
+- `docusaurus.config.js`
+- `package.json`
+
+### ADR-002: Separate published documentation from repository project notes
+
+- **Date:** 2026-12-29
+- **Status:** Accepted
+- **Category:** Content
+
+#### Context
+
+The root `docs/` directory is reserved for website project notes such as ADRs, while visitors should continue to reach published guides at `/docs/`.
+
+#### Decision
+
+Keep Docusaurus-published documentation in `content/` and configure its route base as `/docs`. Use the repository root `docs/` for project notes that should not be part of the generated site.
+
+#### Alternatives considered
+
+- Keeping Docusaurus's source in root `docs/` would mix project notes with published material and risk exposing those notes as site pages.
+- Changing the public route to `/content/` would expose the source-directory name and break the established `/docs/` URLs.
+
+#### Consequences
+
+The source directory and public URL intentionally differ. Root `docs/` is excluded from the Docusaurus build, but this repository is public, so files there are still readable on GitHub; confidential information and secrets must not be stored there.
+
+#### References
+
+- `docusaurus.config.js`
+- `README.md`
+
+### ADR-003: Use Docusaurus static files for unchanged assets
+
+- **Date:** 2026-12-29
+- **Status:** Accepted
+- **Category:** Assets
+
+#### Context
+
+The site needs a predictable place for files copied unchanged to the generated website, without bypassing the build pipeline for application code and styles.
+
+#### Decision
+
+Use Docusaurus's existing `static/` directory for unchanged files, organized under paths such as `static/assets/images/`. Keep build-managed styles in `src/css/` and React/application code in `src/`; do not add a separate `public/` directory.
+
+#### Alternatives considered
+
+- An additional `public/` static directory would duplicate the role already served by Docusaurus's `static/` directory.
+- Placing styles and application code among copied static files would bypass the normal bundling and processing pipeline.
+
+#### Consequences
+
+Static files retain their paths in the output (for example, `static/assets/images/example.png` is served at `/assets/images/example.png`). The existing `static/compatibility.json` is also published as-is. Avoid duplicate output paths and update references when static assets move.
+
+#### References
+
+- `static/assets/images/`
+- `static/compatibility.json`
+- `src/css/custom.css`
+
+### ADR-004: Publish the organization website through GitHub Actions
+
+- **Date:** 2026-12-29
+- **Status:** Accepted
+- **Category:** Publishing
+
+#### Context
+
+The public website is hosted at the root of `https://modest-iot.github.io`, and publication should use a repeatable build rather than relying on a developer's local output.
+
+#### Decision
+
+Use GitHub Actions and GitHub Pages: pushes to `main` and manual workflow dispatch build the site, upload the generated `build/` directory, and deploy that artifact. Configure Docusaurus with the organization site's root URL and `baseUrl: '/'`.
+
+#### Alternatives considered
+
+- Publishing a committed `build/` directory would mix generated output with source and make deployment depend on manually keeping it current.
+- A project-site subpath would not match the organization's root-domain URL.
+
+#### Consequences
+
+Merges to `main` publish the generated site, so the build must succeed before deployment. GitHub Pages must use GitHub Actions as its source and grant the workflow the Pages deployment permissions. Files copied into `build/` are publicly served.
+
+#### References
+
+- `.github/workflows/deploy.yml`
+- `docusaurus.config.js`
+
+### ADR-005: Keep upstream Nano Framework materials authoritative
+
+- **Date:** 2026-12-29
+- **Status:** Accepted
+- **Category:** Documentation
+
+#### Context
+
+The Nano Framework has its own repository containing release materials, API sources, examples, and detailed guides. Duplicating those materials on the ecosystem website could create conflicting or stale instructions.
+
+#### Decision
+
+Treat the Nano Framework repository and its release documentation as canonical for detailed technical guidance. Use this website as an ecosystem entry point and provide contextual guides and links where they help visitors find the authoritative materials.
+
+#### Alternatives considered
+
+- Copying all upstream documentation into this site would make maintainers responsible for synchronizing duplicated content.
+- Directing visitors only upstream would omit the ecosystem context and orientation this website is meant to provide.
+
+#### Consequences
+
+The website's guides should clearly identify when upstream documentation is authoritative and keep links current. Detailed Nano Framework API documentation, examples, and release materials should not be duplicated here as competing sources of truth.
+
+#### References
+
+- `content/intro.md`
+- `content/nano/quick-start.md`
+- [Modest IoT Nano Framework](https://github.com/modest-iot/modest-iot-nano-framework)
+
+### ADR-006: Publish directional ecosystem status with explicit maturity labels
+
+- **Date:** 2026-12-29
+- **Status:** Accepted
+- **Category:** Ecosystem
+
+#### Context
+
+Visitors need to distinguish released products from planned work. The roadmap is public-facing and can help set expectations, but planned work and phase windows are not release commitments.
+
+#### Decision
+
+Publish a high-level ecosystem status page and roadmap that clearly label released and roadmap products, describe phase windows as directional, and distinguish product status from interoperability or certification claims. Provide the corresponding machine-readable release/roadmap snapshot at `/compatibility.json`.
+
+#### Alternatives considered
+
+- Omitting roadmap information would leave visitors without a clear distinction between available products and planned ecosystem work.
+- Presenting roadmap windows as firm release dates or the status snapshot as a compatibility matrix would overstate what has been validated.
+
+#### Consequences
+
+The status page, roadmap, and JSON snapshot must be kept consistent as releases and plans change. Planned products must not be described as released, and public roadmap updates should avoid implying guaranteed dates or tested cross-component compatibility.
+
+#### References
+
+- `content/ecosystem/compatibility.md`
+- `content/ecosystem/roadmap.md`
+- `static/compatibility.json`

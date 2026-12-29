@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#101A1C"/>
+  <path d="M0 0h1200v630H0z" fill="url(#grid)"/>
+  <circle cx="1000" cy="130" r="230" fill="#C9EF74" fill-opacity=".06"/>
+  <rect x="86" y="78" width="62" height="62" rx="16" fill="#C9EF74"/>
+  <path d="M100 97h12l5 8 5-8h12v25h-11v-13l-6 9-6-9v13h-11V97Z" fill="#101A1C"/>
+  <text x="86" y="223" fill="#C9EF74" font-family="monospace" font-size="20" letter-spacing="5">THE MODEST IoT ECOSYSTEM</text>
+  <text x="80" y="338" fill="#F1F3EB" font-family="sans-serif" font-size="76" font-weight="700" letter-spacing="-4">Make room for</text>
+  <text x="80" y="425" fill="#C9EF74" font-family="sans-serif" font-size="76" font-weight="700" letter-spacing="-4">better devices.</text>
+  <text x="86" y="504" fill="#B5C1BD" font-family="sans-serif" font-size="25">Local-first building blocks for connected things.</text>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#C9EF74" fill-opacity=".13"/>
+    </pattern>
+  </defs>
+</svg>
