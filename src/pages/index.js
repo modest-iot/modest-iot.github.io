@@ -176,7 +176,7 @@ export default function Home() {
 
         <section className={styles.introSection}>
           <div className={`container ${styles.introGrid}`}>
-            <p className={styles.sectionKicker}>A CONNECTED TOOLKIT</p>
+            <p className={styles.sectionKicker}>A Connected Toolkit</p>
             <div>
               <h2>One ecosystem. Fewer loose ends.</h2>
               <p className={styles.introText}>
