@@ -107,7 +107,7 @@ export default function Home() {
             <div className={styles.heroCopy}>
               <div className={styles.eyebrow}>
                 <span className={styles.eyebrowDot} />
-                THE Modest IoT ECOSYSTEM
+                The Modest IoT Ecosystem
               </div>
               <h1>
                 Make room for
@@ -129,7 +129,7 @@ export default function Home() {
               </div>
               <div className={styles.heroMeta}>
                 <span className={styles.statusIndicator} />
-                NANO FRAMEWORK <strong>v2.1.0</strong> IS RELEASED
+                Nano Framework <strong>v2.1.0</strong> is released
               </div>
             </div>
 
