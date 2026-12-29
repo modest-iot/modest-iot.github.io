@@ -1,6 +1,16 @@
-# Modest IoT website
+<p align="center">
+  <img src="static/assets/images/modest-iot-umbrella-brand-logo.png" alt="Modest IoT umbrella brand logo" width="180" />
+</p>
 
-The official Modest IoT website and documentation hub, built with Docusaurus. The site introduces the local-first ecosystem, points developers to Nano Framework getting-started material, and clearly distinguishes released software from roadmap work.
+<h1 align="center">Modest IoT Website</h1>
+
+<p align="center">
+  The official Modest IoT website and documentation hub, built with Docusaurus. Explore the local-first ecosystem, find Nano Framework getting-started material, and distinguish released software from roadmap work.
+</p>
+
+<p align="center">
+  <a href="https://github.com/modest-iot/modest-iot.github.io/actions/workflows/deploy.yml"><img src="https://github.com/modest-iot/modest-iot.github.io/actions/workflows/deploy.yml/badge.svg?branch=main" alt="Deploy website workflow status" /></a>
+</p>
 
 ## Run locally
 
