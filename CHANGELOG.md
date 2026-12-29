@@ -15,6 +15,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Launched the Docusaurus website with a responsive Modest IoT ecosystem landing page, navigation, local search, and journal.
 - Published ecosystem introduction and status/roadmap pages, plus Nano Framework overview, component, benchmark, and quick-start guides.
 - Added a machine-readable ecosystem compatibility snapshot and a GitHub Actions workflow to publish the site through GitHub Pages.
+- Added a tag-triggered GitHub Release workflow that validates SemVer tags, uses the matching changelog section as release notes, and attaches a ZIP of the built website.
 - Added the welcome journal post and author profiles for Modest IoT and Ángel Velásquez.
 - Added project user stories and architecture decision records, including the Git Flow, Conventional Commits, and Semantic Versioning release process.
 - Added contributor instructions, security reporting guidance, a code of conduct, an accessibility statement, and Apache-2.0 licensing for original source and documentation, with brand and third-party material exclusions.
