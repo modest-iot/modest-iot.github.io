@@ -189,7 +189,7 @@ export default function Home() {
           </div>
           <div className={`container ${styles.brandFamily}`}>
             <div className={styles.brandFamilyHeading}>
-              <p className={styles.sectionKicker}>THE MODEST IoT FAMILY</p>
+              <p className={styles.sectionKicker}>The Modest IoT Family</p>
               <h2>One identity. Purpose-built layers.</h2>
             </div>
             <div className={styles.brandLogoParent}>
@@ -215,7 +215,7 @@ export default function Home() {
           <div className="container">
             <div className={styles.sectionHeading}>
               <div>
-                <p className={styles.sectionKicker}>THE BUILDING BLOCKS</p>
+                <p className={styles.sectionKicker}>The Building Blocks</p>
                 <h2>Gears, not islands.</h2>
               </div>
               <Link className={styles.smallLink} to="/docs/ecosystem/compatibility">
@@ -249,7 +249,7 @@ export default function Home() {
         <section className={styles.startSection}>
           <div className={`container ${styles.startGrid}`}>
             <div>
-              <p className={styles.sectionKicker}>START SMALL. BUILD WELL.</p>
+              <p className={styles.sectionKicker}>Start Small. Build Well.</p>
               <h2>Your first device is closer than you think.</h2>
               <p className={styles.startText}>
                 Try a loop-less, event-driven ESP32 example in Wokwi, or take it
@@ -280,14 +280,14 @@ export default function Home() {
         <section className={styles.ctaSection}>
           <div className={`container ${styles.ctaInner}`}>
             <div>
-              <p className={styles.sectionKicker}>MADE IN THE OPEN</p>
+              <p className={styles.sectionKicker}>Made in the Open</p>
               <h2>Build the connected world, a little more thoughtfully.</h2>
             </div>
             <Link
               className={styles.ctaButton}
               href="https://github.com/modest-iot/modest-iot-nano-framework"
             >
-              Explore Nano on GitHub <span aria-hidden="true">↗</span>
+              Explore Modest IoT Nano Framework on GitHub <span aria-hidden="true">↗</span>
             </Link>
           </div>
         </section>
