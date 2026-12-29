@@ -6,7 +6,7 @@ The initial accepted records document decisions already reflected in the project
 
 ## Overview
 
-The decisions below describe the website's platform, content boundaries, static assets, publishing, and public ecosystem information.
+The decisions below describe the website's platform, content boundaries, static assets, publishing, public ecosystem information, and release workflow.
 
 | ADR | Decision | Status | Category |
 | --- | --- | --- | --- |
@@ -16,6 +16,7 @@ The decisions below describe the website's platform, content boundaries, static 
 | [ADR-004](#adr-004-publish-the-organization-website-through-github-actions) | Publish the organization website through GitHub Actions | Accepted | Publishing |
 | [ADR-005](#adr-005-keep-upstream-nano-framework-materials-authoritative) | Keep upstream Nano Framework materials authoritative | Accepted | Documentation |
 | [ADR-006](#adr-006-publish-directional-ecosystem-status-with-explicit-maturity-labels) | Publish directional ecosystem status with explicit maturity labels | Accepted | Ecosystem |
+| [ADR-007](#adr-007-use-git-flow-conventional-commits-and-semantic-versioning) | Use Git Flow, Conventional Commits, and Semantic Versioning | Accepted | Workflow |
 
 ## Statuses
 
@@ -32,7 +33,7 @@ Copy this section for each decision and assign the next sequential number.
 
 - **Date:** YYYY-MM-DD
 - **Status:** Proposed
-- **Category:** Platform, Content, Assets, Publishing, Documentation, or Ecosystem
+- **Category:** Platform, Content, Assets, Publishing, Documentation, Ecosystem, or Workflow
 
 #### Context
 
@@ -226,3 +227,33 @@ The status page, roadmap, and JSON snapshot must be kept consistent as releases 
 - `content/ecosystem/compatibility.md`
 - `content/ecosystem/roadmap.md`
 - `static/compatibility.json`
+
+### ADR-007: Use Git Flow, Conventional Commits, and Semantic Versioning
+
+- **Date:** 2026-12-29
+- **Status:** Accepted
+- **Category:** Workflow
+
+#### Context
+
+The website needs a consistent contribution and release process aligned with the Modest IoT ecosystem, with changes reviewed before production publication and releases identifiable independently of npm tooling metadata.
+
+#### Decision
+
+Use Git Flow: `main` is the production branch and `develop` is the integration branch. Branch feature work and fixes from `develop`; prepare releases on `release/<version>` branches and urgent production corrections on `hotfix/<version>` branches, merging those back to both long-lived branches. Use Conventional Commit messages. Version website releases using Semantic Versioning, record visitor-visible changes in `CHANGELOG.md`, and tag stable releases on `main` as `vMAJOR.MINOR.PATCH`. A `feat` normally increments MINOR, a `fix` normally increments PATCH, and a breaking change increments MAJOR. The private `package.json` version is not the website release version.
+
+#### Alternatives considered
+
+- GitHub Flow would use only short-lived branches from `main` and provide less explicit integration and release stabilization branches.
+- Treating the npm package version as the website version would conflate private build tooling metadata with public website releases.
+
+#### Consequences
+
+Pull requests should follow the branch flow described in `CONTRIBUTING.md`. Merging to `main` triggers the existing deployment workflow, so completed release and hotfix branches publish the production site. The changelog and matching Git tag identify the release. Commit-message validation and branch protections are not currently configured; the conventions are documented for contributors and reviewers to follow.
+
+#### References
+
+- `CONTRIBUTING.md`
+- `CHANGELOG.md`
+- `.github/workflows/deploy.yml`
+- `package.json`
