@@ -42,7 +42,7 @@ Nano Framework's repository contains the canonical release materials, API source
 
 ## GitHub Pages
 
-The workflow in `.github/workflows/deploy.yml` builds the site on pushes to `main` and deploys it to GitHub Pages. In repository settings, configure **Pages → Build and deployment → Source: GitHub Actions** and grant the workflow the Pages deployment permissions. The configured public URL is `https://modest-iot.github.io`; no custom-domain claim or `CNAME` is configured here.
+The workflow in `.github/workflows/deploy.yml` builds the site on pushes to `main` and deploys it to GitHub Pages. In repository settings, configure **Pages → Build and deployment → Source: GitHub Actions**, set **Custom domain** to `modest-iot.com`, and grant the workflow the Pages deployment permissions. The public URL is `https://modest-iot.com`, matching the `url` in `docusaurus.config.js`; a `CNAME` file is not required when publishing with a custom GitHub Actions workflow.
 
 ## Project structure
 
