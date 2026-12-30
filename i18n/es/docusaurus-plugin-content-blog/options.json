@@ -1,0 +1,14 @@
+{
+  "title": {
+    "message": "Blog",
+    "description": "The title for the blog used in SEO"
+  },
+  "description": {
+    "message": "Ideas y novedades del ecosistema Modest IoT",
+    "description": "The description for the blog used in SEO"
+  },
+  "sidebar.title": {
+    "message": "Del blog",
+    "description": "The label for the left sidebar"
+  }
+}

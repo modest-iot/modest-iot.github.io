@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from '@docusaurus/Link';
+import Translate, {translate} from '@docusaurus/Translate';
 import Layout from '@theme/Layout';
 import styles from './index.module.css';
 
@@ -35,40 +36,56 @@ const buildingBlocks = [
   {
     number: '01',
     name: 'Nano Framework',
-    kind: 'DEVICE RUNTIME',
-    status: 'RELEASED · v2.1.0',
+    kind: translate({id: 'homepage.block.nano.kind', message: 'DEVICE RUNTIME'}),
+    status: translate({id: 'homepage.block.nano.status', message: 'RELEASED · v2.1.0'}),
     description:
-      'An event-driven Arduino framework for ESP32 devices, with sensing, actuation, scheduling, and telemetry in one cohesive runtime.',
+      translate({
+        id: 'homepage.block.nano.description',
+        message:
+          'An event-driven Arduino framework for ESP32 devices, with sensing, actuation, scheduling, and telemetry in one cohesive runtime.',
+      }),
     href: '/docs/nano/overview',
     className: styles.nanoCard,
   },
   {
     number: '02',
     name: 'miot CLI',
-    kind: 'DEVELOPER TOOLING',
-    status: 'PHASE 1 ROADMAP',
+    kind: translate({id: 'homepage.block.cli.kind', message: 'DEVELOPER TOOLING'}),
+    status: translate({id: 'homepage.block.cli.status', message: 'PHASE 1 ROADMAP'}),
     description:
-      'Planned scaffolding and verification tools to help developers start with the right board, components, and project structure.',
+      translate({
+        id: 'homepage.block.cli.description',
+        message:
+          'Planned scaffolding and verification tools to help developers start with the right board, components, and project structure.',
+      }),
     href: '/docs/ecosystem/roadmap',
     className: styles.cliCard,
   },
   {
     number: '03',
     name: 'AI Agent Skills',
-    kind: 'DEVELOPER SUPPORT',
-    status: 'PHASE 1 ROADMAP',
+    kind: translate({id: 'homepage.block.skills.kind', message: 'DEVELOPER SUPPORT'}),
+    status: translate({id: 'homepage.block.skills.status', message: 'PHASE 1 ROADMAP'}),
     description:
-      'Versioned framework guidance planned for AI coding assistants, grounded in the same patterns and component catalog.',
+      translate({
+        id: 'homepage.block.skills.description',
+        message:
+          'Versioned framework guidance planned for AI coding assistants, grounded in the same patterns and component catalog.',
+      }),
     href: '/docs/ecosystem/roadmap',
     className: styles.skillsCard,
   },
   {
     number: '04',
     name: 'Edge · Mobile · Robot',
-    kind: 'NEXT ECOSYSTEM LAYERS',
-    status: 'PHASES 2–3 ROADMAP',
+    kind: translate({id: 'homepage.block.edge.kind', message: 'NEXT ECOSYSTEM LAYERS'}),
+    status: translate({id: 'homepage.block.edge.status', message: 'PHASES 2–3 ROADMAP'}),
     description:
-      'Local edge services and a BLE companion are planned for Phase 2; deterministic robotics follows in Phase 3.',
+      translate({
+        id: 'homepage.block.edge.description',
+        message:
+          'Local edge services and a BLE companion are planned for Phase 2; deterministic robotics follows in Phase 3.',
+      }),
     href: '/docs/ecosystem/compatibility',
     className: styles.edgeCard,
   },
@@ -98,8 +115,15 @@ function NetworkMark() {
 export default function Home() {
   return (
     <Layout
-      title="Local-first IoT, built with intent"
-      description="A practical, local-first IoT ecosystem for building thoughtful ESP32 devices."
+      title={translate({
+        id: 'homepage.meta.title',
+        message: 'Local-first IoT, built with intent',
+      })}
+      description={translate({
+        id: 'homepage.meta.description',
+        message:
+          'A practical, local-first IoT ecosystem for building thoughtful ESP32 devices.',
+      })}
     >
       <main>
         <section className={styles.hero}>
@@ -107,90 +131,102 @@ export default function Home() {
             <div className={styles.heroCopy}>
               <div className={styles.eyebrow}>
                 <span className={styles.eyebrowDot} />
-                The Modest IoT Ecosystem
+                <Translate id="homepage.hero.eyebrow">The Modest IoT Ecosystem</Translate>
               </div>
               <h1>
-                Make room for
+                <Translate id="homepage.hero.titleStart">Make room for</Translate>
                 <br />
-                <span>better devices.</span>
+                <span><Translate id="homepage.hero.titleEnd">better devices.</Translate></span>
               </h1>
               <p className={styles.heroText}>
-                Thoughtful building blocks for connected things — from
+                <Translate id="homepage.hero.description">
+                  Thoughtful building blocks for connected things — from
                 deterministic ESP32 firmware to tools that help you ship with
-                confidence. Local-first by design. Open source by default.
+                  confidence. Local-first by design. Open source by default.
+                </Translate>
               </p>
               <div className={styles.heroActions}>
                 <Link className={styles.primaryButton} to="/docs/nano/quick-start">
-                  Build your first device <span aria-hidden="true">↗</span>
+                  <Translate id="homepage.hero.primaryAction">Build your first device</Translate>{' '}
+                  <span aria-hidden="true">↗</span>
                 </Link>
                 <Link className={styles.textButton} to="/docs/intro">
-                  Explore the ecosystem <span aria-hidden="true">→</span>
+                  <Translate id="homepage.hero.secondaryAction">Explore the ecosystem</Translate>{' '}
+                  <span aria-hidden="true">→</span>
                 </Link>
               </div>
               <div className={styles.heroMeta}>
                 <span className={styles.statusIndicator} />
-                Nano Framework <strong>v2.1.0</strong> is released
+                <Translate id="homepage.hero.release">Nano Framework</Translate>{' '}
+                <strong>v2.1.0</strong>{' '}
+                <Translate id="homepage.hero.releaseStatus">is released</Translate>
               </div>
             </div>
 
             <div
               className={styles.heroVisual}
               role="img"
-              aria-label="Diagram showing local device events flowing through the Modest IoT framework"
+              aria-label={translate({
+                id: 'homepage.diagram.ariaLabel',
+                message:
+                  'Diagram showing local device events flowing through the Modest IoT framework',
+              })}
             >
               <NetworkMark />
               <div className={styles.visualLabel}>
                 <span className={styles.visualLabelIndex}>FIG. 01</span>
-                <span>LOCAL BY DEFAULT</span>
+                <span><Translate id="homepage.diagram.localByDefault">LOCAL BY DEFAULT</Translate></span>
               </div>
               <div className={`${styles.node} ${styles.sensorNode}`}>
                 <span className={styles.nodeSymbol}>◌</span>
-                <span className={styles.nodeLabel}>SENSE</span>
-                <span className={styles.nodeDetail}>sensor event</span>
+                <span className={styles.nodeLabel}><Translate id="homepage.diagram.sense">SENSE</Translate></span>
+                <span className={styles.nodeDetail}><Translate id="homepage.diagram.sensorEvent">sensor event</Translate></span>
               </div>
               <div className={`${styles.node} ${styles.engineNode}`}>
                 <span className={styles.enginePulse} />
-                <span className={styles.nodeLabel}>NANO ENGINE</span>
-                <span className={styles.nodeDetail}>event → command</span>
+                <span className={styles.nodeLabel}><Translate id="homepage.diagram.nanoEngine">NANO ENGINE</Translate></span>
+                <span className={styles.nodeDetail}><Translate id="homepage.diagram.eventCommand">event → command</Translate></span>
               </div>
               <div className={`${styles.node} ${styles.actuatorNode}`}>
                 <span className={styles.nodeSymbol}>⌁</span>
-                <span className={styles.nodeLabel}>ACT</span>
-                <span className={styles.nodeDetail}>local response</span>
+                <span className={styles.nodeLabel}><Translate id="homepage.diagram.act">ACT</Translate></span>
+                <span className={styles.nodeDetail}><Translate id="homepage.diagram.localResponse">local response</Translate></span>
               </div>
               <div className={styles.visualFootnote}>
-                <span>NO CLOUD ROUND-TRIP</span>
+                <span><Translate id="homepage.diagram.noCloudRoundTrip">NO CLOUD ROUND-TRIP</Translate></span>
                 <span className={styles.footnoteLine} />
-                <span>YOUR DEVICE, YOUR RULES</span>
+                <span><Translate id="homepage.diagram.yourDevice">YOUR DEVICE, YOUR RULES</Translate></span>
               </div>
             </div>
           </div>
           <div className={styles.heroBottom}>
             <div className="container">
-              <span>01 — OPEN HARDWARE</span>
-              <span>02 — LOCAL-FIRST</span>
-              <span>03 — BUILT TOGETHER</span>
+              <span><Translate id="homepage.principle.hardware">01 — OPEN HARDWARE</Translate></span>
+              <span><Translate id="homepage.principle.localFirst">02 — LOCAL-FIRST</Translate></span>
+              <span><Translate id="homepage.principle.builtTogether">03 — BUILT TOGETHER</Translate></span>
             </div>
           </div>
         </section>
 
         <section className={styles.introSection}>
           <div className={`container ${styles.introGrid}`}>
-            <p className={styles.sectionKicker}>A Connected Toolkit</p>
+            <p className={styles.sectionKicker}><Translate id="homepage.intro.kicker">A Connected Toolkit</Translate></p>
             <div>
-              <h2>One ecosystem. Fewer loose ends.</h2>
+              <h2><Translate id="homepage.intro.title">One ecosystem. Fewer loose ends.</Translate></h2>
               <p className={styles.introText}>
-                Modest IoT brings firmware, edge services, developer tooling,
-                and practical guidance into one evolving stack. Each part is
-                designed to fit the others — without making the cloud a
-                requirement.
+                <Translate id="homepage.intro.description">
+                  Modest IoT brings firmware, edge services, developer tooling,
+                  and practical guidance into one evolving stack. Each part is
+                  designed to fit the others — without making the cloud a
+                  requirement.
+                </Translate>
               </p>
             </div>
           </div>
           <div className={`container ${styles.brandFamily}`}>
             <div className={styles.brandFamilyHeading}>
-              <p className={styles.sectionKicker}>The Modest IoT Family</p>
-              <h2>One identity. Purpose-built layers.</h2>
+              <p className={styles.sectionKicker}><Translate id="homepage.family.kicker">The Modest IoT Family</Translate></p>
+              <h2><Translate id="homepage.family.title">One identity. Purpose-built layers.</Translate></h2>
             </div>
             <div className={styles.brandLogoParent}>
               <div className={styles.brandLogoCard}>
@@ -215,11 +251,12 @@ export default function Home() {
           <div className="container">
             <div className={styles.sectionHeading}>
               <div>
-                <p className={styles.sectionKicker}>The Building Blocks</p>
-                <h2>Gears, not islands.</h2>
+                <p className={styles.sectionKicker}><Translate id="homepage.blocks.kicker">The Building Blocks</Translate></p>
+                <h2><Translate id="homepage.blocks.title">Gears, not islands.</Translate></h2>
               </div>
               <Link className={styles.smallLink} to="/docs/ecosystem/compatibility">
-                See ecosystem status <span aria-hidden="true">↗</span>
+                <Translate id="homepage.blocks.statusLink">See ecosystem status</Translate>{' '}
+                <span aria-hidden="true">↗</span>
               </Link>
             </div>
             <div className={styles.blockGrid}>
@@ -240,8 +277,10 @@ export default function Home() {
               ))}
             </div>
             <p className={styles.roadmapNote}>
-              Roadmap labels describe planned work, not available software.{' '}
-              <Link to="/docs/ecosystem/roadmap">Read the current roadmap</Link>.
+              <Translate id="homepage.blocks.roadmapNote">
+                Roadmap labels describe planned work, not available software.
+              </Translate>{' '}
+              <Link to="/docs/ecosystem/roadmap"><Translate id="homepage.blocks.roadmapLink">Read the current roadmap</Translate></Link>.
             </p>
           </div>
         </section>
@@ -249,29 +288,32 @@ export default function Home() {
         <section className={styles.startSection}>
           <div className={`container ${styles.startGrid}`}>
             <div>
-              <p className={styles.sectionKicker}>Start Small. Build Well.</p>
-              <h2>Your first device is closer than you think.</h2>
+              <p className={styles.sectionKicker}><Translate id="homepage.start.kicker">Start Small. Build Well.</Translate></p>
+              <h2><Translate id="homepage.start.title">Your first device is closer than you think.</Translate></h2>
               <p className={styles.startText}>
-                Try a loop-less, event-driven ESP32 example in Wokwi, or take it
-                straight to a board. The quick start covers both paths and
-                points out what simulation can — and can’t — verify.
+                <Translate id="homepage.start.description">
+                  Try a loop-less, event-driven ESP32 example in Wokwi, or take it
+                  straight to a board. The quick start covers both paths and
+                  points out what simulation can — and can’t — verify.
+                </Translate>
               </p>
               <Link className={styles.primaryButtonDark} to="/docs/nano/quick-start">
-                Open the quick start <span aria-hidden="true">↗</span>
+                <Translate id="homepage.start.action">Open the quick start</Translate>{' '}
+                <span aria-hidden="true">↗</span>
               </Link>
             </div>
             <div className={styles.startAside}>
               <div className={styles.startStep}>
                 <span>01</span>
-                <div><strong>Choose your path</strong><small>Wokwi simulation or ESP32 hardware</small></div>
+                <div><strong><Translate id="homepage.start.step1">Choose your path</Translate></strong><small><Translate id="homepage.start.step1Detail">Wokwi simulation or ESP32 hardware</Translate></small></div>
               </div>
               <div className={styles.startStep}>
                 <span>02</span>
-                <div><strong>Install Nano Framework</strong><small>Arduino Library Manager or PlatformIO</small></div>
+                <div><strong><Translate id="homepage.start.step2">Install Nano Framework</Translate></strong><small><Translate id="homepage.start.step2Detail">Arduino Library Manager or PlatformIO</Translate></small></div>
               </div>
               <div className={styles.startStep}>
                 <span>03</span>
-                <div><strong>Watch events become action</strong><small>Timer → event → command → LED</small></div>
+                <div><strong><Translate id="homepage.start.step3">Watch events become action</Translate></strong><small><Translate id="homepage.start.step3Detail">Timer → event → command → LED</Translate></small></div>
               </div>
             </div>
           </div>
@@ -280,14 +322,15 @@ export default function Home() {
         <section className={styles.ctaSection}>
           <div className={`container ${styles.ctaInner}`}>
             <div>
-              <p className={styles.sectionKicker}>Made in the Open</p>
-              <h2>Build the connected world, a little more thoughtfully.</h2>
+              <p className={styles.sectionKicker}><Translate id="homepage.cta.kicker">Made in the Open</Translate></p>
+              <h2><Translate id="homepage.cta.title">Build the connected world, a little more thoughtfully.</Translate></h2>
             </div>
             <Link
               className={styles.ctaButton}
               href="https://github.com/modest-iot/modest-iot-nano-framework"
             >
-              Explore Modest IoT Nano Framework on GitHub <span aria-hidden="true">↗</span>
+              <Translate id="homepage.cta.action">Explore Modest IoT Nano Framework on GitHub</Translate>{' '}
+              <span aria-hidden="true">↗</span>
             </Link>
           </div>
         </section>

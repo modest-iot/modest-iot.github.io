@@ -28,6 +28,8 @@ npm run build
 npm run serve
 ```
 
+The site is available in English and Spanish. Use the language selector in the navbar to switch locales; run `npm start -- --locale es` to work directly on the Spanish site. Spanish docs and blog translations live under `i18n/es/` and should be kept in sync with their English sources.
+
 ## Content sources
 
 Nano Framework's repository contains the canonical release materials, API sources, examples, and detailed guides. This website provides an entry point and ecosystem context; links to upstream guides are used where they remain the authoritative source.

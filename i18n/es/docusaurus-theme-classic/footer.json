@@ -1,0 +1,38 @@
+{
+  "link.title.Explore": {
+    "message": "Explorar",
+    "description": "The title of the footer links column with title=Explore in the footer"
+  },
+  "link.title.Nano Framework": {
+    "message": "Nano Framework",
+    "description": "The title of the footer links column with title=Nano Framework in the footer"
+  },
+  "link.item.label.Documentation": {
+    "message": "Documentación",
+    "description": "The label of footer link with label=Documentation linking to /docs/intro"
+  },
+  "link.item.label.Ecosystem status": {
+    "message": "Estado del ecosistema",
+    "description": "The label of footer link with label=Ecosystem status linking to /docs/ecosystem/compatibility"
+  },
+  "link.item.label.Journal": {
+    "message": "Blog",
+    "description": "The label of footer link with label=Journal linking to /blog"
+  },
+  "link.item.label.GitHub repository": {
+    "message": "Repositorio de GitHub",
+    "description": "The label of footer link with label=GitHub repository linking to https://github.com/modest-iot/modest-iot-nano-framework"
+  },
+  "link.item.label.Arduino IDE install instructions": {
+    "message": "Instrucciones de instalación para Arduino IDE",
+    "description": "The label of footer link with label=Arduino IDE install instructions linking to https://github.com/modest-iot/modest-iot-nano-framework"
+  },
+  "link.item.label.PlatformIO Registry": {
+    "message": "PlatformIO Registry",
+    "description": "The label of footer link with label=PlatformIO Registry linking to https://registry.platformio.org/libraries/modest-iot/Modest-IoT-Nano-Framework"
+  },
+  "copyright": {
+    "message": "Derechos de autor © 2026 Modest IoT. Código abierto, creado con dedicación.",
+    "description": "The footer copyright"
+  }
+}

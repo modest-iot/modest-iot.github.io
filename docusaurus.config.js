@@ -15,7 +15,11 @@ const config = {
   },
   i18n: {
     defaultLocale: 'en',
-    locales: ['en'],
+    locales: ['en', 'es'],
+    localeConfigs: {
+      en: {label: 'English'},
+      es: {label: 'Español'},
+    },
   },
   presets: [
     [
@@ -47,7 +51,7 @@ const config = {
       require.resolve('@easyops-cn/docusaurus-search-local'),
       {
         hashed: true,
-        language: ['en'],
+        language: ['en', 'es'],
         docsRouteBasePath: '/docs',
         blogRouteBasePath: '/blog',
         indexPages: true,
