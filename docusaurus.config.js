@@ -36,7 +36,7 @@ const config = {
           blogSidebarCount: 5,
         },
         theme: {
-          customCss: require.resolve('./src/css/custom.css'),
+          customCss: require.resolve('./src/assets/styles/custom.css'),
         },
         sitemap: {
           changefreq: 'weekly',
