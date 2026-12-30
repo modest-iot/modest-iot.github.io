@@ -59,7 +59,7 @@ Nano Framework's repository contains the canonical release materials, API source
 
 ## Releases
 
-See the [changelog](CHANGELOG.md) for website release history and unreleased visitor-visible changes.
+See the [changelog](CHANGELOG.md) for website release history and unreleased visitor-visible changes. The maintainer checklist is in [docs/release.md](docs/release.md).
 
 ## GitHub Pages
 
