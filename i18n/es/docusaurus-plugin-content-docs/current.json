@@ -3,7 +3,7 @@
     "message": "Actual",
     "description": "The label for version current"
   },
-  "sidebar.tutorialSidebar.category.Nano Framework": {
+  "sidebar.tutorialSidebar.category.nanoFramework": {
     "message": "Nano Framework",
     "description": "The label for category 'Nano Framework' in sidebar 'tutorialSidebar'"
   },
