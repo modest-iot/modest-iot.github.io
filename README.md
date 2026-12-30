@@ -50,7 +50,7 @@ The workflow in `.github/workflows/deploy.yml` builds the site on pushes to `mai
 - `docs/` — repository project documentation; not included in the website build
 - `blog/` — journal posts
 - `src/pages/` — custom landing page
-- `src/css/` — build-managed site styles
+- `src/assets/styles/` — build-managed site styles
 - `static/assets/images/` — images served as-is
 - `static/compatibility.json` — machine-readable release and roadmap snapshot
 
