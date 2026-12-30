@@ -8,6 +8,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- Added English and Spanish localization, including locale-aware navigation and search and translated homepage, documentation, and journal content.
+
 ## [1.0.0] - 2026-12-29
 
 ### Added
