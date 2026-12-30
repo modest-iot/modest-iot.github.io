@@ -92,6 +92,10 @@ const config = {
           position: 'right',
           className: 'navbar-github-link',
         },
+        {
+          type: 'localeDropdown',
+          position: 'right',
+        },
       ],
     },
     footer: {

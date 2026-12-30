@@ -10,7 +10,7 @@ El documento de benchmarks upstream resume evidencias; **no** es una comparació
 
 ## Alcance publicado
 
-El informe incluye el tamaño compilado de sketches completos para tres sketches de referencia ESP32 con Arduino core 4.0.0, y resultados para `v2.0.0` y `v2.1.0`. Esas imágenes incluyen el sketch, el framework, el core de la placa y las dependencias; no aíslan el uso de flash o RAM del framework. Las estimaciones históricas de `v1.3.0` se conservan como contexto y no son comparaciones controladas entre versiones.
+El informe incluye el tamaño compilado de sketches completos para tres sketches de referencia sobre ESP32 con Arduino core 4.0.0, y resultados para `v2.0.0` y `v2.1.0`. Esas imágenes incluyen el sketch, el framework, el core de la placa y las dependencias; no aíslan el uso de flash o RAM del framework. Las estimaciones históricas de `v1.3.0` se conservan como contexto y no son comparaciones controladas entre versiones.
 
 ## Límites importantes
 

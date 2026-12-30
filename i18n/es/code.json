@@ -434,7 +434,7 @@
     "message": "LOCAL POR DEFECTO"
   },
   "homepage.diagram.sense": {
-    "message": "SENSAR"
+    "message": "SENSOR"
   },
   "homepage.diagram.sensorEvent": {
     "message": "evento del sensor"
@@ -452,7 +452,7 @@
     "message": "respuesta local"
   },
   "homepage.diagram.noCloudRoundTrip": {
-    "message": "SIN VIAJES DE IDA Y VUELTA A LA NUBE"
+    "message": "SIN IDAS Y VUELTAS A LA NUBE"
   },
   "homepage.diagram.yourDevice": {
     "message": "TU DISPOSITIVO, TUS REGLAS"
@@ -503,7 +503,7 @@
     "message": "Tu primer dispositivo está más cerca de lo que crees."
   },
   "homepage.start.description": {
-    "message": "Prueba en Wokwi un ejemplo de ESP32 basado en eventos y sin lógica en `loop()`, o ejecútalo directamente en una placa. La guía rápida cubre ambas opciones y explica qué puede y qué no puede verificar la simulación."
+    "message": "Prueba en Wokwi un ejemplo de ESP32 basado en eventos y sin usar loop(), o ejecútalo directamente en una placa. La guía rápida cubre ambas opciones y explica qué puede y qué no puede verificar la simulación."
   },
   "homepage.start.action": {
     "message": "Abre la guía rápida"
