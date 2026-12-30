@@ -10,3 +10,5 @@ pnpm-debug.log*
 /.idea/modest-iot.github.io.iml
 /.idea/modules.xml
 /.idea/vcs.xml
+/.idea/conventionalCommit.xml
+/.idea/gitflow-helper.xml
