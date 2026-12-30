@@ -14,6 +14,15 @@
   <a href="https://nodejs.org/"><img src="https://img.shields.io/badge/Node.js-20%2B-339933?logo=node.js&logoColor=white" alt="Node.js 20 or newer" /></a>
 </p>
 
+## Explore the website
+
+- [Documentation](https://modest-iot.com/docs/intro)
+- [Journal](https://modest-iot.com/blog/)
+- [Ecosystem status](https://modest-iot.com/docs/ecosystem/compatibility)
+- [Roadmap](https://modest-iot.com/docs/ecosystem/roadmap)
+
+The site is available in English and Spanish; use the language selector in the navbar to switch locales.
+
 ## Run locally
 
 Requirements: Node.js 20 or newer and npm.
@@ -30,7 +39,7 @@ npm run build
 npm run serve
 ```
 
-The site is available in English and Spanish. Use the language selector in the navbar to switch locales; run `npm start -- --locale es` to work directly on the Spanish site. Spanish docs and blog translations live under `i18n/es/` and should be kept in sync with their English sources.
+To work directly on the Spanish site, run `npm start -- --locale es`. Spanish docs and blog translations live under `i18n/es/` and should be kept in sync with their English sources.
 
 ## Content sources
 
@@ -39,6 +48,18 @@ Nano Framework's repository contains the canonical release materials, API source
 - [Nano Framework](https://github.com/modest-iot/modest-iot-nano-framework)
 - [Current ecosystem status](content/ecosystem/compatibility.md)
 - [Ecosystem roadmap](content/ecosystem/roadmap.md)
+
+## Project guidance
+
+- [Contributing](CONTRIBUTING.md)
+- [Code of Conduct](CODE_OF_CONDUCT.md)
+- [Security policy](SECURITY.md)
+- [Accessibility](ACCESSIBILITY.md)
+- [Report an issue](https://github.com/modest-iot/modest-iot.github.io/issues)
+
+## Releases
+
+See the [changelog](CHANGELOG.md) for website release history and unreleased visitor-visible changes.
 
 ## GitHub Pages
 
