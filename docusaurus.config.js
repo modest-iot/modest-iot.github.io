@@ -1,6 +1,5 @@
 const config = {
   title: 'Modest IoT',
-  tagline: 'Local-first building blocks for devices that stay yours.',
   favicon: 'assets/images/modest-iot-umbrella-brand-mark.png',
   url: 'https://modest-iot.com',
   baseUrl: '/',
@@ -15,7 +14,11 @@ const config = {
   },
   i18n: {
     defaultLocale: 'en',
-    locales: ['en'],
+    locales: ['en', 'es'],
+    localeConfigs: {
+      en: {label: 'English'},
+      es: {label: 'Español'},
+    },
   },
   presets: [
     [
@@ -33,7 +36,7 @@ const config = {
           blogSidebarCount: 5,
         },
         theme: {
-          customCss: require.resolve('./src/css/custom.css'),
+          customCss: require.resolve('./src/assets/styles/custom.css'),
         },
         sitemap: {
           changefreq: 'weekly',
@@ -42,12 +45,40 @@ const config = {
       },
     ],
   ],
+  plugins: [
+    function localizedMetadataPlugin(context) {
+      const descriptions = {
+        en: 'Local-first building blocks for devices that stay yours. Explore Modest IoT: local-first tools and documentation for building thoughtful ESP32 devices.',
+        es: 'Bloques local-first para dispositivos que siguen siendo tuyos. Explora Modest IoT: herramientas y documentación para crear dispositivos ESP32 bien pensados.',
+      };
+      const description =
+        descriptions[context.i18n.currentLocale] ?? descriptions.en;
+
+      return {
+        name: 'localized-site-metadata',
+        injectHtmlTags() {
+          return {
+            headTags: [
+              {
+                tagName: 'meta',
+                attributes: {name: 'description', content: description},
+              },
+              {
+                tagName: 'meta',
+                attributes: {property: 'og:description', content: description},
+              },
+            ],
+          };
+        },
+      };
+    },
+  ],
   themes: [
     [
       require.resolve('@easyops-cn/docusaurus-search-local'),
       {
         hashed: true,
-        language: ['en'],
+        language: ['en', 'es'],
         docsRouteBasePath: '/docs',
         blogRouteBasePath: '/blog',
         indexPages: true,
@@ -57,11 +88,6 @@ const config = {
   themeConfig: {
     image: 'assets/images/og-image.svg',
     metadata: [
-      {
-        name: 'description',
-        content:
-          'Explore Modest IoT: local-first tools and documentation for building thoughtful ESP32 devices.',
-      },
       { name: 'theme-color', content: '#101a1c' },
     ],
     colorMode: {
@@ -87,6 +113,10 @@ const config = {
           label: 'GitHub',
           position: 'right',
           className: 'navbar-github-link',
+        },
+        {
+          type: 'localeDropdown',
+          position: 'right',
         },
       ],
     },

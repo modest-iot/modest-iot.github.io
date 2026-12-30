@@ -41,3 +41,11 @@ This document records the needs the website serves for ecosystem visitors and Na
   - **Given** a visitor needs detailed Nano guidance, **when** they use this website's links, **then** they can reach the upstream framework repository and relevant guides.
   - **Given** this website includes contextual Nano guidance, **when** upstream material is authoritative, **then** the site identifies that boundary rather than presenting duplicated details as a competing source.
 - **Status:** Implemented. See `content/intro.md`, `content/nano/quick-start.md`, and `content/nano/overview.md`.
+
+### WS05: Read the site in English or Spanish
+
+- **As a** visitor who prefers English or Spanish, **I want** to select a site language and read available localized content, **so that** I can explore the Modest IoT ecosystem in my preferred language.
+- **Acceptance criteria:**
+  - **Given** a visitor opens the site, **when** they use the language selector, **then** they can switch between English and Spanish and reach the corresponding locale routes.
+  - **Given** a visitor selects Spanish, **when** they browse the homepage, documentation, journal, or search, **then** the available Spanish copy and shared UI are localized while product-related terms remain unchanged.
+- **Status:** Implemented. See `docusaurus.config.js`, `i18n/es/code.json`, and the Spanish docs and blog content under `i18n/es/`.

@@ -11,7 +11,7 @@ The current cross-ecosystem plan is organized as Ecosystem Train **`2027.1`**. T
 | Phase | Window | Focus |
 | --- | --- | --- |
 | **Phase 1 — Foundation and launch** | Late Dec 2026 – Feb 2027 | Launch the website, Nano AI skill pack, and `miot` CLI MVP with machine-readable `--json` contracts and `agent sync`. Continue validation of the experimental ESP-IDF prototype; no new Nano drivers are planned in this phase. |
-| **Phase 2 — Qualification, Edge, Companion, and widgets** | UPC Semester `2027-1` | ESP Component Registry qualification, opt-in widgets, selected Nano components, Edge Phase 1, and BLE Mobile Companion. |
+| **Phase 2 — Qualification, Edge, Companion, and widgets** | Q1 2027 | ESP Component Registry qualification, opt-in widgets, selected Nano components, Edge Phase 1, and BLE Mobile Companion. |
 | **Phase 3 — Robotics and expressive UI** | Mid-year sprint 2027+ | Robot Framework, `FaceWidget`, additional sensors, ESP-IDF driver expansion, and robot-focused AI skills. |
 
 ## Keep the status in context

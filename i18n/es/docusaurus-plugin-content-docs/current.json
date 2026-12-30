@@ -1,0 +1,14 @@
+{
+  "version.label": {
+    "message": "Actual",
+    "description": "The label for version current"
+  },
+  "sidebar.tutorialSidebar.category.nanoFramework": {
+    "message": "Nano Framework",
+    "description": "The label for category 'Nano Framework' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.ecosystem": {
+    "message": "Ecosistema",
+    "description": "The label for category 'Ecosystem' in sidebar 'tutorialSidebar'"
+  }
+}
