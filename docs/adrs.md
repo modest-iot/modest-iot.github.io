@@ -126,7 +126,7 @@ The site needs a predictable place for files copied unchanged to the generated w
 
 #### Decision
 
-Use Docusaurus's existing `static/` directory for unchanged files, organized under paths such as `static/assets/images/`. Keep build-managed styles in `src/css/` and React/application code in `src/`; do not add a separate `public/` directory.
+Use Docusaurus's existing `static/` directory for unchanged files, organized under paths such as `static/assets/images/`. Keep build-managed styles in `src/assets/styles/` and React/application code in `src/`; do not add a separate `public/` directory.
 
 #### Alternatives considered
 
@@ -141,7 +141,7 @@ Static files retain their paths in the output (for example, `static/assets/image
 
 - `static/assets/images/`
 - `static/compatibility.json`
-- `src/css/custom.css`
+- `src/assets/styles/custom.css`
 
 ### ADR-004: Publish the organization website through GitHub Actions
 
