@@ -15,6 +15,7 @@ const sidebars = {
     {
       type: 'category',
       label: 'Ecosystem',
+      key: 'ecosystem',
       items: ['ecosystem/compatibility', 'ecosystem/roadmap'],
     },
   ],

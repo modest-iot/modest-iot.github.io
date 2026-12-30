@@ -7,7 +7,7 @@
     "message": "Nano Framework",
     "description": "The label for category 'Nano Framework' in sidebar 'tutorialSidebar'"
   },
-  "sidebar.tutorialSidebar.category.Ecosystem": {
+  "sidebar.tutorialSidebar.category.ecosystem": {
     "message": "Ecosistema",
     "description": "The label for category 'Ecosystem' in sidebar 'tutorialSidebar'"
   }
