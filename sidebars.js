@@ -4,6 +4,7 @@ const sidebars = {
     {
       type: 'category',
       label: 'Nano Framework',
+      key: 'nanoFramework',
       items: [
         'nano/overview',
         'nano/quick-start',
@@ -14,6 +15,7 @@ const sidebars = {
     {
       type: 'category',
       label: 'Ecosystem',
+      key: 'ecosystem',
       items: ['ecosystem/compatibility', 'ecosystem/roadmap'],
     },
   ],

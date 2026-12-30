@@ -6,7 +6,7 @@ The initial accepted records document decisions already reflected in the project
 
 ## Overview
 
-The decisions below describe the website's platform, content boundaries, static assets, publishing, public ecosystem information, and release workflow.
+The decisions below describe the website's platform, content boundaries, static assets, publishing, public ecosystem information, internationalization, and release workflow.
 
 | ADR | Decision | Status | Category |
 | --- | --- | --- | --- |
@@ -17,6 +17,8 @@ The decisions below describe the website's platform, content boundaries, static 
 | [ADR-005](#adr-005-keep-upstream-nano-framework-materials-authoritative) | Keep upstream Nano Framework materials authoritative | Accepted | Documentation |
 | [ADR-006](#adr-006-publish-directional-ecosystem-status-with-explicit-maturity-labels) | Publish directional ecosystem status with explicit maturity labels | Accepted | Ecosystem |
 | [ADR-007](#adr-007-use-git-flow-conventional-commits-and-semantic-versioning) | Use Git Flow, Conventional Commits, and Semantic Versioning | Accepted | Workflow |
+| [ADR-008](#adr-008-use-docusaurus-internationalization-for-english-and-spanish) | Use Docusaurus internationalization for English and Spanish | Accepted | Internationalization |
+| [ADR-009](#adr-009-use-git-flow-helper-for-release-and-hotfix-operations) | Use Git Flow Helper for release and hotfix operations | Accepted | Workflow |
 
 ## Statuses
 
@@ -33,7 +35,7 @@ Copy this section for each decision and assign the next sequential number.
 
 - **Date:** YYYY-MM-DD
 - **Status:** Proposed
-- **Category:** Platform, Content, Assets, Publishing, Documentation, Ecosystem, or Workflow
+- **Category:** Platform, Content, Assets, Publishing, Documentation, Ecosystem, Internationalization, or Workflow
 
 #### Context
 
@@ -125,7 +127,7 @@ The site needs a predictable place for files copied unchanged to the generated w
 
 #### Decision
 
-Use Docusaurus's existing `static/` directory for unchanged files, organized under paths such as `static/assets/images/`. Keep build-managed styles in `src/css/` and React/application code in `src/`; do not add a separate `public/` directory.
+Use Docusaurus's existing `static/` directory for unchanged files, organized under paths such as `static/assets/images/`. Keep build-managed styles in `src/assets/styles/` and React/application code in `src/`; do not add a separate `public/` directory.
 
 #### Alternatives considered
 
@@ -140,7 +142,7 @@ Static files retain their paths in the output (for example, `static/assets/image
 
 - `static/assets/images/`
 - `static/compatibility.json`
-- `src/css/custom.css`
+- `src/assets/styles/custom.css`
 
 ### ADR-004: Publish the organization website through GitHub Actions
 
@@ -150,16 +152,16 @@ Static files retain their paths in the output (for example, `static/assets/image
 
 #### Context
 
-The public website is hosted at the root of `https://modest-iot.github.io`, and publication should use a repeatable build rather than relying on a developer's local output.
+The website is published as a static site through GitHub Pages, and publication should use a repeatable build rather than relying on a developer's local output.
 
 #### Decision
 
-Use GitHub Actions and GitHub Pages: pushes to `main` and manual workflow dispatch build the site, upload the generated `build/` directory, and deploy that artifact. Configure Docusaurus with the organization site's root URL and `baseUrl: '/'`.
+Use GitHub Actions and GitHub Pages: pushes to `main` and manual workflow dispatch build the site, upload the generated `build/` directory, and deploy that artifact. Keep Docusaurus configured with `baseUrl: '/'` and align its `url` with the actual public deployment.
 
 #### Alternatives considered
 
 - Publishing a committed `build/` directory would mix generated output with source and make deployment depend on manually keeping it current.
-- A project-site subpath would not match the organization's root-domain URL.
+- A project-site subpath would require a different Docusaurus `baseUrl` and generated paths.
 
 #### Consequences
 
@@ -257,3 +259,66 @@ Pull requests should follow the branch flow described in `CONTRIBUTING.md`. Merg
 - `CHANGELOG.md`
 - `.github/workflows/deploy.yml`
 - `package.json`
+
+### ADR-008: Use Docusaurus internationalization for English and Spanish
+
+- **Date:** 2026-12-29
+- **Status:** Accepted
+- **Category:** Internationalization
+
+#### Context
+
+The website serves English- and Spanish-speaking visitors. Docusaurus supports locale-aware routes and translation catalogs, but it does not automatically translate site content; locale structure and translation maintenance need a consistent approach.
+
+#### Decision
+
+Use Docusaurus's built-in internationalization with English as the default locale and Spanish as an additional locale. Keep English docs and blog posts in `content/` and `blog/`, provide Spanish counterparts under `i18n/es/`, and use Docusaurus translation catalogs for shared UI strings. Configure local search for both supported languages. Translate explanatory copy while preserving product-related terms.
+
+#### Alternatives considered
+
+- Maintaining a separate Spanish site or custom locale routing would duplicate site structure and increase maintenance.
+- Relying on automatic runtime translation would not provide the editorial control needed for technical content and product terminology.
+
+#### Consequences
+
+Contributors must keep Spanish content and translation catalogs aligned with English changes. Search language configuration must stay aligned with supported locales, and contributors should preview the Spanish locale as well as the default locale when changing localized UI or content.
+
+#### References
+
+- `docusaurus.config.js`
+- `README.md`
+- `i18n/es/code.json`
+- `i18n/es/docusaurus-plugin-content-docs/`
+- `i18n/es/docusaurus-plugin-content-blog/`
+
+### ADR-009: Use Git Flow Helper for release and hotfix operations
+
+- **Date:** 2026-12-29
+- **Status:** Accepted
+- **Category:** Workflow
+
+#### Context
+
+The project follows Git Flow for integration and production releases, but starting and finishing release or hotfix branches involves several branch merges and tag creation. A shared maintainer workflow should make these operations consistent while retaining the existing branch and versioning conventions.
+
+#### Decision
+
+Use the JetBrains IDE's Git Flow Helper for starting and finishing `release/<version>` branches from `develop` and `hotfix/<version>` branches from `main`. Keep the helper's branch names aligned with the repository's Git Flow conventions through `.idea/gitflow-helper.xml`. Continue to use the Git Flow branch structure, changelog, and stable `vMAJOR.MINOR.PATCH` release-tag format defined in ADR-007. Verify the helper-created tag matches the release workflow's required format before pushing.
+
+#### Alternatives considered
+
+- Performing all release and hotfix branch operations manually with Git commands would avoid a plugin dependency, but would leave multi-branch merges and tag creation to individually repeated steps.
+- Using a different Git Flow tool would introduce another maintainer workflow without improving compatibility with the project's existing JetBrains IDE configuration.
+
+#### Consequences
+
+Maintainers using the IDE can follow the same helper actions documented in `docs/release.md`. The workflow depends on Git Flow Helper being available for those IDE operations, while Git Flow itself remains usable with Git commands by contributors who do not use the plugin. Because helper-generated tag formatting must satisfy the GitHub release workflow, maintainers must inspect the tag before pushing it and avoid creating duplicate tags.
+
+#### References
+
+- [ADR-007: Use Git Flow, Conventional Commits, and Semantic Versioning](#adr-007-use-git-flow-conventional-commits-and-semantic-versioning)
+- `docs/release.md`
+- `CONTRIBUTING.md`
+- `.idea/gitflow-helper.xml`
+- [Git Flow Helper](https://plugins.jetbrains.com/plugin/30207-git-flow-helper)
+- `.github/workflows/release.yml`

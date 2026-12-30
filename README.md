@@ -10,7 +10,18 @@
 
 <p align="center">
   <a href="https://github.com/modest-iot/modest-iot.github.io/actions/workflows/deploy.yml"><img src="https://github.com/modest-iot/modest-iot.github.io/actions/workflows/deploy.yml/badge.svg?branch=main" alt="Deploy website workflow status" /></a>
+  <a href="LICENSE.md"><img src="https://img.shields.io/badge/License-Apache%202.0-blue.svg" alt="License: Apache 2.0" /></a>
+  <a href="https://nodejs.org/"><img src="https://img.shields.io/badge/Node.js-20%2B-339933?logo=node.js&logoColor=white" alt="Node.js 20 or newer" /></a>
 </p>
+
+## Explore the website
+
+- [Documentation](https://modest-iot.com/docs/intro)
+- [Journal](https://modest-iot.com/blog/)
+- [Ecosystem status](https://modest-iot.com/docs/ecosystem/compatibility)
+- [Roadmap](https://modest-iot.com/docs/ecosystem/roadmap)
+
+The site is available in English and Spanish; use the language selector in the navbar to switch locales.
 
 ## Run locally
 
@@ -28,6 +39,8 @@ npm run build
 npm run serve
 ```
 
+To work directly on the Spanish site, run `npm start -- --locale es`. Spanish docs and blog translations live under `i18n/es/` and should be kept in sync with their English sources.
+
 ## Content sources
 
 Nano Framework's repository contains the canonical release materials, API sources, examples, and detailed guides. This website provides an entry point and ecosystem context; links to upstream guides are used where they remain the authoritative source.
@@ -36,9 +49,21 @@ Nano Framework's repository contains the canonical release materials, API source
 - [Current ecosystem status](content/ecosystem/compatibility.md)
 - [Ecosystem roadmap](content/ecosystem/roadmap.md)
 
+## Project guidance
+
+- [Contributing](CONTRIBUTING.md)
+- [Code of Conduct](CODE_OF_CONDUCT.md)
+- [Security policy](SECURITY.md)
+- [Accessibility](ACCESSIBILITY.md)
+- [Report an issue](https://github.com/modest-iot/modest-iot.github.io/issues)
+
+## Releases
+
+See the [changelog](CHANGELOG.md) for website release history and unreleased visitor-visible changes. The maintainer checklist is in [docs/release.md](docs/release.md).
+
 ## GitHub Pages
 
-The workflow in `.github/workflows/deploy.yml` builds the site on pushes to `main` and deploys it to GitHub Pages. In repository settings, configure **Pages → Build and deployment → Source: GitHub Actions** and grant the workflow the Pages deployment permissions. The configured public URL is `https://modest-iot.github.io`; no custom-domain claim or `CNAME` is configured here.
+The workflow in `.github/workflows/deploy.yml` builds the site on pushes to `main` and deploys it to GitHub Pages. In repository settings, configure **Pages → Build and deployment → Source: GitHub Actions**, set **Custom domain** to `modest-iot.com`, and grant the workflow the Pages deployment permissions. The public URL is `https://modest-iot.com`, matching the `url` in `docusaurus.config.js`; a `CNAME` file is not required when publishing with a custom GitHub Actions workflow.
 
 ## Project structure
 
@@ -46,7 +71,7 @@ The workflow in `.github/workflows/deploy.yml` builds the site on pushes to `mai
 - `docs/` — repository project documentation; not included in the website build
 - `blog/` — journal posts
 - `src/pages/` — custom landing page
-- `src/css/` — build-managed site styles
+- `src/assets/styles/` — build-managed site styles
 - `static/assets/images/` — images served as-is
 - `static/compatibility.json` — machine-readable release and roadmap snapshot
 
