@@ -77,7 +77,10 @@ const buildingBlocks = [
   },
   {
     number: '04',
-    name: 'Edge · Mobile · Robot',
+    name: translate({
+      id: 'homepage.block.edge.name',
+      message: 'Edge · Mobile · Robot',
+    }),
     kind: translate({id: 'homepage.block.edge.kind', message: 'NEXT ECOSYSTEM LAYERS'}),
     status: translate({id: 'homepage.block.edge.status', message: 'PHASES 2–3 ROADMAP'}),
     description:
@@ -118,11 +121,6 @@ export default function Home() {
       title={translate({
         id: 'homepage.meta.title',
         message: 'Local-first IoT, built with intent',
-      })}
-      description={translate({
-        id: 'homepage.meta.description',
-        message:
-          'A practical, local-first IoT ecosystem for building thoughtful ESP32 devices.',
       })}
     >
       <main>
@@ -174,7 +172,9 @@ export default function Home() {
             >
               <NetworkMark />
               <div className={styles.visualLabel}>
-                <span className={styles.visualLabelIndex}>FIG. 01</span>
+                <span className={styles.visualLabelIndex}>
+                  <Translate id="homepage.diagram.figure">FIG. 01</Translate>
+                </span>
                 <span><Translate id="homepage.diagram.localByDefault">LOCAL BY DEFAULT</Translate></span>
               </div>
               <div className={`${styles.node} ${styles.sensorNode}`}>

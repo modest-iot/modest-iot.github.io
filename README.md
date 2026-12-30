@@ -10,6 +10,8 @@
 
 <p align="center">
   <a href="https://github.com/modest-iot/modest-iot.github.io/actions/workflows/deploy.yml"><img src="https://github.com/modest-iot/modest-iot.github.io/actions/workflows/deploy.yml/badge.svg?branch=main" alt="Deploy website workflow status" /></a>
+  <a href="LICENSE.md"><img src="https://img.shields.io/badge/License-Apache%202.0-blue.svg" alt="License: Apache 2.0" /></a>
+  <a href="https://nodejs.org/"><img src="https://img.shields.io/badge/Node.js-20%2B-339933?logo=node.js&logoColor=white" alt="Node.js 20 or newer" /></a>
 </p>
 
 ## Run locally
