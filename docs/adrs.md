@@ -18,6 +18,7 @@ The decisions below describe the website's platform, content boundaries, static 
 | [ADR-006](#adr-006-publish-directional-ecosystem-status-with-explicit-maturity-labels) | Publish directional ecosystem status with explicit maturity labels | Accepted | Ecosystem |
 | [ADR-007](#adr-007-use-git-flow-conventional-commits-and-semantic-versioning) | Use Git Flow, Conventional Commits, and Semantic Versioning | Accepted | Workflow |
 | [ADR-008](#adr-008-use-docusaurus-internationalization-for-english-and-spanish) | Use Docusaurus internationalization for English and Spanish | Accepted | Internationalization |
+| [ADR-009](#adr-009-use-git-flow-helper-for-release-and-hotfix-operations) | Use Git Flow Helper for release and hotfix operations | Accepted | Workflow |
 
 ## Statuses
 
@@ -289,3 +290,35 @@ Contributors must keep Spanish content and translation catalogs aligned with Eng
 - `i18n/es/code.json`
 - `i18n/es/docusaurus-plugin-content-docs/`
 - `i18n/es/docusaurus-plugin-content-blog/`
+
+### ADR-009: Use Git Flow Helper for release and hotfix operations
+
+- **Date:** 2026-12-29
+- **Status:** Accepted
+- **Category:** Workflow
+
+#### Context
+
+The project follows Git Flow for integration and production releases, but starting and finishing release or hotfix branches involves several branch merges and tag creation. A shared maintainer workflow should make these operations consistent while retaining the existing branch and versioning conventions.
+
+#### Decision
+
+Use the JetBrains IDE's Git Flow Helper for starting and finishing `release/<version>` branches from `develop` and `hotfix/<version>` branches from `main`. Keep the helper's branch names aligned with the repository's Git Flow conventions through `.idea/gitflow-helper.xml`. Continue to use the Git Flow branch structure, changelog, and stable `vMAJOR.MINOR.PATCH` release-tag format defined in ADR-007. Verify the helper-created tag matches the release workflow's required format before pushing.
+
+#### Alternatives considered
+
+- Performing all release and hotfix branch operations manually with Git commands would avoid a plugin dependency, but would leave multi-branch merges and tag creation to individually repeated steps.
+- Using a different Git Flow tool would introduce another maintainer workflow without improving compatibility with the project's existing JetBrains IDE configuration.
+
+#### Consequences
+
+Maintainers using the IDE can follow the same helper actions documented in `docs/release.md`. The workflow depends on Git Flow Helper being available for those IDE operations, while Git Flow itself remains usable with Git commands by contributors who do not use the plugin. Because helper-generated tag formatting must satisfy the GitHub release workflow, maintainers must inspect the tag before pushing it and avoid creating duplicate tags.
+
+#### References
+
+- [ADR-007: Use Git Flow, Conventional Commits, and Semantic Versioning](#adr-007-use-git-flow-conventional-commits-and-semantic-versioning)
+- `docs/release.md`
+- `CONTRIBUTING.md`
+- `.idea/gitflow-helper.xml`
+- [Git Flow Helper](https://plugins.jetbrains.com/plugin/30207-git-flow-helper)
+- `.github/workflows/release.yml`
