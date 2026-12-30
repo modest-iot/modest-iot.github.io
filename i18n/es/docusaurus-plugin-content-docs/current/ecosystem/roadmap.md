@@ -11,7 +11,7 @@ El plan actual para todo el ecosistema se organiza en el ciclo **`2027.1`**. Las
 | Fase | Periodo | Enfoque |
 | --- | --- | --- |
 | **Fase 1 — Base y lanzamiento** | Finales de dic. de 2026 – feb. de 2027 | Publicar el sitio web, el paquete de habilidades de IA de Nano y la versión inicial de la CLI `miot` con contratos `--json` legibles por máquina y `agent sync`. Continuar validando el prototipo experimental de ESP-IDF; en esta fase no se planifican nuevos controladores Nano. |
-| **Fase 2 — Calificación, Edge, Companion y widgets** | Semestre UPC `2027-1` | Calificación en ESP Component Registry, widgets opcionales, componentes Nano seleccionados, Edge fase 1 y Mobile Companion BLE. |
+| **Fase 2 — Calificación, Edge, Companion y widgets** | 1.er trimestre de 2027 | Calificación en ESP Component Registry, widgets opcionales, componentes Nano seleccionados, Edge fase 1 y Mobile Companion BLE. |
 | **Fase 3 — Robótica e interfaz expresiva** | Sprint de mitad de año de 2027 en adelante | Robot Framework, `FaceWidget`, sensores adicionales, ampliación de controladores ESP-IDF y habilidades de IA para robótica. |
 
 ## Interpreta el estado en contexto
