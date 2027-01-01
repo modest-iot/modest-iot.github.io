@@ -246,12 +246,12 @@ The website needs a consistent contribution and release process aligned with the
 
 #### Decision
 
-Use Git Flow: `main` is the production branch and `develop` is the integration branch. Branch feature work and fixes from `develop`; prepare releases on `release/<version>` branches and urgent production corrections on `hotfix/<version>` branches, merging those back to both long-lived branches. Use Conventional Commit messages. Version website releases using Semantic Versioning, record visitor-visible changes in `CHANGELOG.md`, and tag stable releases on `main` as `vMAJOR.MINOR.PATCH`. A `feat` normally increments MINOR, a `fix` normally increments PATCH, and a breaking change increments MAJOR. The private `package.json` version is not the website release version.
+Use Git Flow: `main` is the production branch and `develop` is the integration branch. Branch feature work and fixes from `develop`; prepare releases on `release/<version>` branches and urgent production corrections on `hotfix/<version>` branches, merging those back to both long-lived branches. Use Conventional Commit messages. Version website releases using Semantic Versioning, record visitor-visible changes in `CHANGELOG.md`, and tag stable releases on `main` as `vMAJOR.MINOR.PATCH`. A `feat` normally increments MINOR, a `fix` normally increments PATCH, and a breaking change increments MAJOR. At the time of this decision, the private `package.json` version was treated as separate tooling metadata, not as the website release version; that package-version policy was superseded by [ADR-011](#adr-011-align-the-npm-package-version-with-website-releases).
 
 #### Alternatives considered
 
 - GitHub Flow would use only short-lived branches from `main` and provide less explicit integration and release stabilization branches.
-- Treating the npm package version as the website version would conflate private build tooling metadata with public website releases.
+- At the time this decision was adopted, keeping the npm package version independent preserved the separation between tooling metadata and public website releases. ADR-011 later aligned the numeric values while keeping the Git tag as the public release identifier.
 
 #### Consequences
 
