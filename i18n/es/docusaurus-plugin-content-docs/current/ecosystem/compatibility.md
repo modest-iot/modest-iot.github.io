@@ -6,18 +6,18 @@ description: Resumen del estado de los productos publicados y planificados de Mo
 
 # Estado del ecosistema
 
-Este resumen sigue el ciclo del ecosistema Modest IoT **`2027.1`**, fechado el 2026-12-29. Describe el estado de publicación y madurez de la hoja de ruta; **no** es una matriz de compatibilidad ni de certificación entre componentes.
+Este resumen sigue el ciclo del ecosistema Modest IoT **`2027.1`**, actualizado el 2027-01-01. Describe el estado de publicación y madurez de la hoja de ruta; **no** es una matriz de compatibilidad ni de certificación entre componentes.
 
 | Producto | Estado | Notas |
 | --- | --- | --- |
 | Nano Framework | **Publicado — `v2.1.0`** | Biblioteca para Arduino sobre ESP32; disponible en Arduino Library Manager y PlatformIO Registry. |
-| CLI `miot` | **Hoja de ruta, fase 1** | Herramienta planificada para crear y verificar proyectos. |
+| [CLI `miot`](https://github.com/modest-iot/modest-iot-cli/releases/tag/v0.1.0) | **Versión preliminar publicada — `v0.1.0` (fase 1 en curso)** | La primera publicación permite consultar el catálogo y crear proyectos de forma limitada con selecciones respaldadas por evidencia; el resto del alcance de la fase 1 sigue en desarrollo. |
 | AI Agent Skills | **Hoja de ruta, fase 1** | Guías versionadas del framework planificadas para asistentes de programación. |
 | Edge Framework | **Hoja de ruta, fase 2** | Servicios edge locales y agregación de telemetría planificados. |
 | Mobile Companion | **Hoja de ruta, fase 2** | Aplicaciones de referencia planificadas sobre un contrato BLE documentado. |
 | Robot Framework | **Hoja de ruta, fase 3** | Entorno planificado para movimiento determinista e interfaces expresivas. |
 
-Esta página se complementa con el [resumen de estado legible por máquina](/compatibility.json). Los componentes futuros se identifican intencionalmente como trabajo de la hoja de ruta; mencionarlos no implica que exista una publicación pública o un repositorio.
+Esta página se complementa con el [resumen de estado legible por máquina](/compatibility.json). Los demás componentes futuros se identifican intencionalmente como trabajo de la hoja de ruta; mencionarlos no implica que exista una publicación pública o un repositorio.
 
 ## La compatibilidad es una cuestión aparte
 
