@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "ecosystemTrain": "2027.1",
-  "updated": "2026-12-29",
+  "updated": "2027-01-01",
   "note": "Release and roadmap status only; this is not an interoperability or certification matrix.",
   "components": [
     {
@@ -15,7 +15,9 @@
     {
       "id": "miot-cli",
       "name": "miot CLI",
-      "status": "roadmap",
+      "status": "released",
+      "release": "0.1.0",
+      "maturity": "preview",
       "phase": 1
     },
     {
