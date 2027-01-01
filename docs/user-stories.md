@@ -13,7 +13,7 @@ This document records the needs the website serves for ecosystem visitors and Na
 
 - **As a** person exploring local-first IoT, **I want** to understand the purpose of Modest IoT and its building blocks, **so that** I can identify where to begin.
 - **Acceptance criteria:**
-  - **Given** a first-time visitor opens the site, **when** they review the homepage or introduction, **then** they can distinguish the released Nano Framework from products labeled as roadmap work.
+  - **Given** a first-time visitor opens the site, **when** they review the homepage or introduction, **then** they can distinguish the released Nano Framework and `miot` CLI preview from products still labeled as roadmap work.
   - **Given** a visitor wants to continue, **when** they follow the getting-started links, **then** they can reach the Nano overview and quick start.
 - **Status:** Implemented. See `src/pages/index.js`, `content/intro.md`, and `content/nano/overview.md`.
 

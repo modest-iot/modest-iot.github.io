@@ -6,18 +6,18 @@ description: A status snapshot for released and roadmap Modest IoT products.
 
 # Ecosystem status
 
-This status snapshot follows the Modest IoT Ecosystem Train **`2027.1`**, dated 2026-12-29. It describes release and roadmap maturity; it is **not** a cross-component compatibility or certification matrix.
+This status snapshot follows the Modest IoT Ecosystem Train **`2027.1`**, updated 2027-01-01. It describes release and roadmap maturity; it is **not** a cross-component compatibility or certification matrix.
 
 | Product | Status | Notes |
 | --- | --- | --- |
 | Nano Framework | **Released — `v2.1.0`** | Arduino library for ESP32; available from Arduino Library Manager and PlatformIO Registry. |
-| `miot` CLI | **Phase 1 roadmap** | Planned scaffolding and verification tool. |
+| [`miot` CLI](https://github.com/modest-iot/modest-iot-cli/releases/tag/v0.1.0) | **Released preview — `v0.1.0` (Phase 1 in progress)** | The first public release provides catalog browsing and limited, evidence-backed project scaffolding; remaining Phase 1 scope is in progress. |
 | AI Agent Skills | **Phase 1 roadmap** | Planned versioned framework guidance for coding assistants. |
 | Edge Framework | **Phase 2 roadmap** | Planned local edge services and telemetry aggregation. |
 | Mobile Companion | **Phase 2 roadmap** | Planned reference apps over a documented BLE contract. |
 | Robot Framework | **Phase 3 roadmap** | Planned deterministic motion runtime and expressive interface. |
 
-The [machine-readable status snapshot](/compatibility.json) accompanies this page. Future components are intentionally labeled as roadmap work; their mention does not imply a public release or repository.
+The [machine-readable status snapshot](/compatibility.json) accompanies this page. Other future components are intentionally labeled as roadmap work; their mention does not imply a public release or repository.
 
 ## Compatibility is a separate question
 

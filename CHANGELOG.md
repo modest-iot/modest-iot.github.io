@@ -8,6 +8,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+
+- Updated the ecosystem status pages, homepage, and machine-readable snapshot to reflect the `miot` CLI `v0.1.0` preview while marking the remaining Phase 1 work as ongoing.
+
 ## [1.1.0] - 2026-12-29
 
 ### Added
