@@ -52,14 +52,14 @@ Website releases follow [Semantic Versioning](https://semver.org/) and use Git t
 - A breaking change (marked with `!` or `BREAKING CHANGE:`) increments MAJOR.
 - Other commit types do not by themselves require a release or version increment; include them in a release when appropriate.
 
-Record visitor-visible changes under `[Unreleased]` in [CHANGELOG.md](CHANGELOG.md), then move the relevant entries to the versioned section when releasing. The private npm package version in `package.json` is tooling metadata, not the website's release version. See the [release process](docs/release.md) for preparation, publication, and post-release checks. Commit messages are not currently checked automatically, so contributors and reviewers should follow this convention manually.
+Record visitor-visible changes under `[Unreleased]` in [CHANGELOG.md](CHANGELOG.md), then move the relevant entries to the versioned section when releasing. Keep the private npm package version in `package.json` and `package-lock.json` aligned with the website release number, without the tag's `v` prefix. See the [release process](docs/release.md) for preparation, publication, and post-release checks. Commit messages are not currently checked automatically, so contributors and reviewers should follow this convention manually.
 
 ## Branches and pull requests
 
 Use Git Flow with `main` as the production branch and `develop` as the integration branch. Use the IDE's Git Flow Helper for Git Flow branch operations; its branch names are configured in `.idea/gitflow-helper.xml`. The current deployment workflow publishes pushes to `main`.
 
 - Create `feature/<name>` or `bugfix/<name>` branches from `develop` and open pull requests back to `develop`.
-- Use Git Flow Helper to start and finish `release/<version>` branches from `develop` and `hotfix/<version>` branches from `main`. Finishing merges each branch into both `main` and `develop` and creates a tag; verify it follows `v<version>` (for example, `v1.2.0`) before pushing the branches and tag.
+- Use Git Flow Helper to start and finish `release/v<version>` branches from `develop` and `hotfix/v<version>` branches from `main` (for example, `release/v1.2.0`). Finishing merges each branch into both `main` and `develop` and creates the matching `v<version>` tag; verify the tag has exactly one leading `v` before pushing. Changelog headings omit the `v` prefix (for example, `## [1.2.0] - YYYY-MM-DD`).
 
 Include in each pull request:
 
