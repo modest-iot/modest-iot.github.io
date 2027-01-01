@@ -51,14 +51,14 @@ const buildingBlocks = [
     number: '02',
     name: 'miot CLI',
     kind: translate({id: 'homepage.block.cli.kind', message: 'DEVELOPER TOOLING'}),
-    status: translate({id: 'homepage.block.cli.status', message: 'PHASE 1 ROADMAP'}),
+    status: translate({id: 'homepage.block.cli.status', message: 'PREVIEW · v0.1.0'}),
     description:
       translate({
         id: 'homepage.block.cli.description',
         message:
-          'Planned scaffolding and verification tools to help developers start with the right board, components, and project structure.',
+          'The preview provides catalog browsing and limited, evidence-backed project scaffolding; broader Phase 1 work remains in progress.',
       }),
-    href: '/docs/ecosystem/roadmap',
+    href: 'https://github.com/modest-iot/modest-iot-cli/releases/tag/v0.1.0',
     className: styles.cliCard,
   },
   {

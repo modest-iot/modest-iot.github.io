@@ -2,11 +2,19 @@
 
 Notable changes to the Modest IoT website are recorded here. Entries focus on changes visible to visitors or useful to people maintaining the site; routine dependency updates and internal edits may be omitted.
 
-Website releases follow Semantic Versioning and are identified by `vMAJOR.MINOR.PATCH` Git tags; the private npm package version in `package.json` is tooling metadata, not a website release version.
+Website releases follow Semantic Versioning and are identified by `vMAJOR.MINOR.PATCH` Git tags. To keep the solo-maintainer release workflow simple, the private npm package version in `package.json` and `package-lock.json` mirrors the tag's version without the `v` prefix.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Use an `[Unreleased]` section for changes not yet published, and add dated sections when the corresponding release is prepared.
 
 ## [Unreleased]
+
+## [1.2.0] - 2027-01-01
+
+### Changed
+
+- Updated the ecosystem status pages, homepage, and machine-readable snapshot to reflect the `miot` CLI `v0.1.0` preview while marking the remaining Phase 1 work as ongoing.
+- Clarified that Git Flow Helper release and hotfix branch versions include the `v` prefix, while dated changelog headings omit it.
+- Aligned the private npm package and lockfile versions with website release `1.2.0`.
 
 ## [1.1.0] - 2026-12-29
 

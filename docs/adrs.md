@@ -19,6 +19,8 @@ The decisions below describe the website's platform, content boundaries, static 
 | [ADR-007](#adr-007-use-git-flow-conventional-commits-and-semantic-versioning) | Use Git Flow, Conventional Commits, and Semantic Versioning | Accepted | Workflow |
 | [ADR-008](#adr-008-use-docusaurus-internationalization-for-english-and-spanish) | Use Docusaurus internationalization for English and Spanish | Accepted | Internationalization |
 | [ADR-009](#adr-009-use-git-flow-helper-for-release-and-hotfix-operations) | Use Git Flow Helper for release and hotfix operations | Accepted | Workflow |
+| [ADR-010](#adr-010-prefix-release-and-hotfix-branch-versions-with-v) | Prefix release and hotfix branch versions with `v` | Accepted | Workflow |
+| [ADR-011](#adr-011-align-the-npm-package-version-with-website-releases) | Align the npm package version with website releases | Accepted | Workflow |
 
 ## Statuses
 
@@ -57,7 +59,7 @@ What are the benefits, trade-offs, and follow-up implications?
 
 Which project files, external sources, or related decisions provide useful context?
 
-## Accepted decisions
+## Decision records
 
 ### ADR-001: Use Docusaurus for the documentation website
 
@@ -236,18 +238,20 @@ The status page, roadmap, and JSON snapshot must be kept consistent as releases 
 - **Status:** Accepted
 - **Category:** Workflow
 
+The package-version policy in this decision was superseded by [ADR-011](#adr-011-align-the-npm-package-version-with-website-releases); the Git Flow, Conventional Commits, and Semantic Versioning decisions remain in force.
+
 #### Context
 
 The website needs a consistent contribution and release process aligned with the Modest IoT ecosystem, with changes reviewed before production publication and releases identifiable independently of npm tooling metadata.
 
 #### Decision
 
-Use Git Flow: `main` is the production branch and `develop` is the integration branch. Branch feature work and fixes from `develop`; prepare releases on `release/<version>` branches and urgent production corrections on `hotfix/<version>` branches, merging those back to both long-lived branches. Use Conventional Commit messages. Version website releases using Semantic Versioning, record visitor-visible changes in `CHANGELOG.md`, and tag stable releases on `main` as `vMAJOR.MINOR.PATCH`. A `feat` normally increments MINOR, a `fix` normally increments PATCH, and a breaking change increments MAJOR. The private `package.json` version is not the website release version.
+Use Git Flow: `main` is the production branch and `develop` is the integration branch. Branch feature work and fixes from `develop`; prepare releases on `release/<version>` branches and urgent production corrections on `hotfix/<version>` branches, merging those back to both long-lived branches. Use Conventional Commit messages. Version website releases using Semantic Versioning, record visitor-visible changes in `CHANGELOG.md`, and tag stable releases on `main` as `vMAJOR.MINOR.PATCH`. A `feat` normally increments MINOR, a `fix` normally increments PATCH, and a breaking change increments MAJOR. At the time of this decision, the private `package.json` version was treated as separate tooling metadata, not as the website release version; that package-version policy was superseded by [ADR-011](#adr-011-align-the-npm-package-version-with-website-releases).
 
 #### Alternatives considered
 
 - GitHub Flow would use only short-lived branches from `main` and provide less explicit integration and release stabilization branches.
-- Treating the npm package version as the website version would conflate private build tooling metadata with public website releases.
+- At the time this decision was adopted, keeping the npm package version independent preserved the separation between tooling metadata and public website releases. ADR-011 later aligned the numeric values while keeping the Git tag as the public release identifier.
 
 #### Consequences
 
@@ -322,3 +326,64 @@ Maintainers using the IDE can follow the same helper actions documented in `docs
 - `.idea/gitflow-helper.xml`
 - [Git Flow Helper](https://plugins.jetbrains.com/plugin/30207-git-flow-helper)
 - `.github/workflows/release.yml`
+
+### ADR-010: Prefix release and hotfix branch versions with `v`
+
+- **Date:** 2027-01-01
+- **Status:** Accepted
+- **Category:** Workflow
+
+#### Context
+
+The release tags use `vMAJOR.MINOR.PATCH`, but the release guide previously told maintainers to omit `v` from release branch names. That made branch naming inconsistent with the tag convention and the active `release/v1.2.0` branch.
+
+#### Decision
+
+Include the `v` prefix in release and hotfix branch names: `release/vMAJOR.MINOR.PATCH` and `hotfix/vMAJOR.MINOR.PATCH`. The resulting Git tag must be `vMAJOR.MINOR.PATCH` with exactly one leading `v`; verify Git Flow Helper's tag-prefix behavior because it may be configured separately from branch naming. Keep the `v` prefix out of dated changelog headings (for example, `## [1.2.0] - YYYY-MM-DD`), because the release workflow removes it from the tag before finding the matching section.
+
+#### Alternatives considered
+
+- Omitting `v` from release and hotfix branch versions would preserve the earlier branch examples but differ from the tag format and the established release branch.
+- Adding `v` to changelog headings would require changing the release workflow's current version lookup.
+
+#### Consequences
+
+Git Flow Helper release and hotfix operations use branch names with a `v`-prefixed version, and maintainers verify that the generated tag has exactly one `v` before pushing. The release guide, contributor instructions, and changelog format document the distinct branch/tag and changelog conventions.
+
+#### References
+
+- `docs/release.md`
+- `CONTRIBUTING.md`
+- `.idea/gitflow-helper.xml`
+- [ADR-009: Use Git Flow Helper for release and hotfix operations](#adr-009-use-git-flow-helper-for-release-and-hotfix-operations)
+
+### ADR-011: Align the npm package version with website releases
+
+- **Date:** 2027-01-01
+- **Status:** Accepted
+- **Category:** Workflow
+
+#### Context
+
+The website's public release is identified by its Git tag, while `package.json` and `package-lock.json` also contain a version. Keeping that metadata independent creates another version to reason about and update; for a solo maintainer, synchronizing these values makes release preparation easier to audit.
+
+#### Decision
+
+For every website release, keep the root package version in `package.json` and `package-lock.json` equal to the Git tag's Semantic Version without its leading `v` (for example, tag `v1.2.0` corresponds to package version `1.2.0`). During release or hotfix preparation, use `npm version <version> --no-git-tag-version` to update both manifest files without creating a Git tag. The Git tag remains the public release identifier and is created by Git Flow Helper.
+
+#### Alternatives considered
+
+- Keeping the private npm package version independent would preserve the previous separation but requires maintaining a second version value without a practical benefit for this private website package.
+- Using the npm version command to create the release tag would overlap with Git Flow Helper's tag creation and risk duplicate or differently prefixed tags.
+
+#### Consequences
+
+Release and hotfix preparation includes synchronizing both npm manifest files, and reviewers can verify that the package version matches the changelog heading and the tag after removing its `v` prefix. Routine dependency changes do not independently require a version bump; the package version advances with website releases.
+
+#### References
+
+- [ADR-007: Use Git Flow, Conventional Commits, and Semantic Versioning](#adr-007-use-git-flow-conventional-commits-and-semantic-versioning)
+- `package.json`
+- `package-lock.json`
+- `CHANGELOG.md`
+- `docs/release.md`
