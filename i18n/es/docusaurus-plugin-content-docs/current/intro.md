@@ -7,7 +7,7 @@ description: Una introducción al ecosistema local-first de Modest IoT y por dó
 
 # Bienvenido a Modest IoT
 
-Modest IoT es un ecosistema de código abierto para crear dispositivos conectados con límites claros, funcionamiento local y espacio para crecer. Su base publicada es **Nano Framework**: una biblioteca Arduino basada en eventos para proyectos ESP32. Las herramientas para desarrolladores, la guía con IA, los servicios edge y los productos complementarios están previstos como partes del ecosistema.
+Modest IoT es un ecosistema de código abierto para crear dispositivos conectados con límites claros, funcionamiento local y espacio para crecer. Su base publicada es **Nano Framework**: una biblioteca Arduino basada en eventos para proyectos ESP32. La CLI `miot` está disponible como versión preliminar `v0.1.0`; la guía con IA, los servicios edge y los productos complementarios están previstos como partes del ecosistema.
 
 La idea es sencilla: los dispositivos deben seguir haciendo un trabajo útil sin que una conexión a la nube sea un requisito. El firmware, el procesamiento local y las herramientas que los rodean deben encajar, en lugar de convertirse en piezas aisladas.
 
@@ -22,7 +22,7 @@ La idea es sencilla: los dispositivos deben seguir haciendo un trabajo útil sin
 | Bloque | Función | Estado actual |
 | --- | --- | --- |
 | Nano Framework | Framework de aplicaciones ESP32 | Publicado: `v2.1.0` |
-| CLI `miot` | Creación de proyectos y verificación | Hoja de ruta, fase 1 |
+| CLI `miot` | Creación de proyectos y verificación | Versión preliminar publicada: `v0.1.0` (fase 1 en curso) |
 | AI Agent Skills | Guías del framework | Hoja de ruta, fase 1 |
 | Edge Framework | Agregación local y servicios edge | Hoja de ruta, fase 2 |
 | Mobile Companion | Aplicaciones de referencia BLE | Hoja de ruta, fase 2 |
@@ -32,4 +32,4 @@ El estado refleja el [ciclo del ecosistema `2027.1`](ecosystem/compatibility), n
 
 ## Consulta el código fuente
 
-Nano es el producto publicado del ecosistema. Su [repositorio de código](https://github.com/modest-iot/modest-iot-nano-framework) contiene el README canónico, las cabeceras de la API, ejemplos, notas de versión y guías detalladas. Este sitio organiza el recorrido inicial y el contexto del ecosistema; cuando los detalles cambien, la documentación del framework seguirá siendo la fuente de referencia.
+Nano es el framework de dispositivos publicado del ecosistema; la CLI `miot` está disponible como versión preliminar `v0.1.0`. El [repositorio de código](https://github.com/modest-iot/modest-iot-nano-framework) contiene el README canónico, las cabeceras de la API, ejemplos, notas de versión y guías detalladas. Este sitio organiza el recorrido inicial y el contexto del ecosistema; cuando los detalles cambien, la documentación del framework seguirá siendo la fuente de referencia.
