@@ -16,7 +16,7 @@ The decisions below describe the website's platform, content boundaries, static 
 | [ADR-004](#adr-004-publish-the-organization-website-through-github-actions) | Publish the organization website through GitHub Actions | Accepted | Publishing |
 | [ADR-005](#adr-005-keep-upstream-nano-framework-materials-authoritative) | Keep upstream Nano Framework materials authoritative | Accepted | Documentation |
 | [ADR-006](#adr-006-publish-directional-ecosystem-status-with-explicit-maturity-labels) | Publish directional ecosystem status with explicit maturity labels | Accepted | Ecosystem |
-| [ADR-007](#adr-007-use-git-flow-conventional-commits-and-semantic-versioning) | Use Git Flow, Conventional Commits, and Semantic Versioning | Superseded | Workflow |
+| [ADR-007](#adr-007-use-git-flow-conventional-commits-and-semantic-versioning) | Use Git Flow, Conventional Commits, and Semantic Versioning | Accepted | Workflow |
 | [ADR-008](#adr-008-use-docusaurus-internationalization-for-english-and-spanish) | Use Docusaurus internationalization for English and Spanish | Accepted | Internationalization |
 | [ADR-009](#adr-009-use-git-flow-helper-for-release-and-hotfix-operations) | Use Git Flow Helper for release and hotfix operations | Accepted | Workflow |
 | [ADR-010](#adr-010-prefix-release-and-hotfix-branch-versions-with-v) | Prefix release and hotfix branch versions with `v` | Accepted | Workflow |
@@ -235,8 +235,10 @@ The status page, roadmap, and JSON snapshot must be kept consistent as releases 
 ### ADR-007: Use Git Flow, Conventional Commits, and Semantic Versioning
 
 - **Date:** 2026-12-29
-- **Status:** Superseded by [ADR-011](#adr-011-align-the-npm-package-version-with-website-releases)
+- **Status:** Accepted
 - **Category:** Workflow
+
+The package-version policy in this decision was superseded by [ADR-011](#adr-011-align-the-npm-package-version-with-website-releases); the Git Flow, Conventional Commits, and Semantic Versioning decisions remain in force.
 
 #### Context
 
