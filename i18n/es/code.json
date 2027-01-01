@@ -380,10 +380,10 @@
     "message": "HERRAMIENTAS PARA DESARROLLADORES"
   },
   "homepage.block.cli.status": {
-    "message": "HOJA DE RUTA · FASE 1"
+    "message": "VERSIÓN PRELIMINAR · v0.1.0"
   },
   "homepage.block.cli.description": {
-    "message": "Herramientas previstas de configuración y verificación para ayudar a empezar con la placa, los componentes y la estructura de proyecto adecuados."
+    "message": "La versión preliminar permite consultar el catálogo y crear proyectos de forma limitada con selecciones respaldadas por evidencia; el trabajo de la fase 1 continúa."
   },
   "homepage.block.skills.kind": {
     "message": "ASISTENCIA PARA DESARROLLADORES"
